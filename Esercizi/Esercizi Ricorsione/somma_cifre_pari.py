@@ -14,6 +14,19 @@ Esempi di output atteso:
 '''
 
 def somma_cifre_pari(N):
-    pass
+    n = N
+    if n == 0:
+        return 0
+    
+    else:
+        ultima_cifra = n%10
+        
+        if ultima_cifra % 2 == 0:
+            return ultima_cifra+somma_cifre_pari(n//10)
+        
+        else:
+            return somma_cifre_pari(n//10)
+    
+    
 
 print(somma_cifre_pari(4821)) # valore atteso 14

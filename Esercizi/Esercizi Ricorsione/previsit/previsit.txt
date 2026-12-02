@@ -1,0 +1,25 @@
+'''
+Scrivere una funzione pre_visit(root), che, data la radice di un albero binario definito secondo tree.BinaryTree, restituisce la lista della pre-visita di root.
+'''
+
+import tree
+
+def pre_visit(root):
+    pass
+
+# Albero di prova, costruito con la lista [valore, sinistro, destro]
+#
+#         1
+#       /   \
+#      2     3
+#           / \
+#          4   5
+#
+albero_di_prova = tree.BinaryTree.fromList(
+    [1, [2, None, None],
+        [3, [4, None, None],
+            [5, None, None]]]
+)
+
+# Chiamata di esempio
+print(pre_visit(albero_di_prova))   # [1, 2, 3, 4, 5]
