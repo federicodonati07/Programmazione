@@ -49,31 +49,8 @@ l'esecuzione di ex3('ex3/t3', 0, ['txt']) restituisce
 '''
 import os
 
-
-def _visita(curr_dir, K, ext_set, res):
-    tot_file = 0
-
-    for name in os.listdir(curr_dir):
-        full_path = f"{curr_dir}/{name}"
-
-        if os.path.isdir(full_path):
-            tot_file += _visita(full_path, K, ext_set, res)
-        elif os.path.isfile(full_path) and "." in name:
-            ext = name.rsplit(".", 1)[1]
-            if ext in ext_set:
-                tot_file += 1
-
-    if tot_file > K:
-        res[curr_dir] = tot_file
-
-    return tot_file
-
-
 def ex3(dirin, K, extensions):
-    ext_set = set(extensions)
-    res = {}
-    _visita(dirin.rstrip("/"), K, ext_set, res)
-    return res
+    pass
     
     
 
