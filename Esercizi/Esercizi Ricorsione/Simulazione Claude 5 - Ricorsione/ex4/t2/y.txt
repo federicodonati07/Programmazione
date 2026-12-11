@@ -1,0 +1,1 @@
+file di prova: t2/y.txt

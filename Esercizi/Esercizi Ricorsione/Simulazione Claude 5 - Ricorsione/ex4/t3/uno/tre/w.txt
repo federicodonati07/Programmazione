@@ -1,0 +1,1 @@
+file di prova: t3/uno/tre/w.txt

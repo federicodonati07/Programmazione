@@ -1,0 +1,1 @@
+file di prova: t1/a.txt

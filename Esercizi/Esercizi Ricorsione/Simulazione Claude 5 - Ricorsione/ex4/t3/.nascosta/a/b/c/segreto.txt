@@ -1,0 +1,1 @@
+file di prova: t3/.nascosta/a/b/c/segreto.txt
