@@ -28,9 +28,32 @@ radice = NaryNode(1, [n2, n11, n12])
 
 
 # Scrivi qui la funzione richiesta
+def _conta_pari(children, res):
+    if not children:
+        return res
+    
+    for el in children:
+        if el.value %2 == 0:
+            res += 1
+            
+            res = _conta_pari(el.children, res)
+            
+        else:
+            res = _conta_pari(el.children, res)
+            
+    return res
+
+
 def conta_pari(nodo):
-    # scrivi qui il tuo codice
-    pass
+    if not nodo:
+        return 0
+    
+    res = 0
+    
+    if nodo.value % 2 == 0:
+        res += 1
+    aux = _conta_pari(nodo.children, res)
+    return aux
 
 
 if __name__ == "__main__":

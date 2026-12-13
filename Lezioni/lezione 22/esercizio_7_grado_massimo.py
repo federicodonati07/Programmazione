@@ -31,9 +31,26 @@ radice = NaryNode(1, [n2, n11, n12])
 
 
 # Scrivi qui la funzione richiesta
+def _grado_massimo(children, res):
+    if not children:
+        return res
+    
+    for el in children:
+        res.append(len(el.children))
+        
+        res = _grado_massimo(el.children, res)
+        
+    return res
+
 def grado_massimo(nodo):
-    # scrivi qui il tuo codice
-    pass
+    if not nodo:
+        return 0
+    
+    
+    res = [len(nodo.children)]
+    
+    aux = _grado_massimo(nodo.children, res)
+    return max(aux)
 
 
 if __name__ == "__main__":

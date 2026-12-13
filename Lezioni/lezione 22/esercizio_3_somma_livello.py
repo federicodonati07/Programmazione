@@ -34,9 +34,33 @@ radice = NaryNode(1, [n2, n11, n12])
 
 
 # Scrivi qui la funzione richiesta
+def _somma_livello(children, k, res, lvl):
+    if not children:
+        return res
+    
+    for el in children:
+        if lvl == k:
+            res += el.value
+        
+        else:
+            res = _somma_livello(el.children, k, res, lvl+1)
+            
+    return res
+            
+    
+
+
 def somma_livello(nodo, k):
-    # scrivi qui il tuo codice
-    pass
+    if not nodo:
+        return 0
+    
+    if k == 0:
+        return nodo.value
+    
+    res = 0
+    lvl = 0
+    aux = _somma_livello(nodo.children, k, res, lvl+1)
+    return aux
 
 
 if __name__ == "__main__":

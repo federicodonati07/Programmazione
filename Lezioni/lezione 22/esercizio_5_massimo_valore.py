@@ -29,9 +29,25 @@ radice = NaryNode(1, [n2, n11, n12])
 
 
 # Scrivi qui la funzione richiesta
+def _massimo_valore(children, res):
+    if not children:
+        return res
+    
+    for el in children:
+        res.append(el.value)
+        
+        res = _massimo_valore(el.children, res)
+        
+    return res
+
+
 def massimo_valore(nodo):
-    # scrivi qui il tuo codice
-    pass
+    if not nodo:
+        return 0
+    
+    res = [nodo.value]
+    aux = _massimo_valore(nodo.children, res)
+    return max(aux)
 
 
 if __name__ == "__main__":

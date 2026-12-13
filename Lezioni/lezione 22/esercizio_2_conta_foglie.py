@@ -31,9 +31,31 @@ radice = NaryNode(1, [n2, n11, n12])
 
 
 # Scrivi qui la funzione richiesta
+def _conta_foglie(children, res):
+    if not children:
+        return res
+    
+    for el in children:
+        if len(el.children) == 0:
+            res += 1
+            
+        else:
+            res = _conta_foglie(el.children, res)
+    
+    return res
+    
+    
+    
+
 def conta_foglie(nodo):
-    # scrivi qui il tuo codice
-    pass
+    if not nodo:
+        return 
+    if not nodo.children:
+        return 1
+    
+    res = 0
+    aux = _conta_foglie(nodo.children, res)
+    return aux
 
 
 if __name__ == "__main__":
